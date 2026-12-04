@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.dmzcpmcompat.dmzcpm.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "dmzcpm.refmap.json",
+  "mixins": [],
+  "client": [
+    "DMZPlayerMixin",
+    "DMZHairLayerAnchorMixin",
+    "DMZPlayerRendererCallerMixin",
+    "DMZPlayerRendererRenderMixin",
+    "DMZRendererCacheMixin",
+    "DMZRacePartsLayerMixin",
+    "DMZWeightCapeLayerMixin",
+    "PlayerRendererRotationMixin",
+    "CPMNestedNameTagMixin",
+    "PlayerModelMixin",
+    "PlayerRendererLayersAccessor",
+    "CPMParentRenderMixin",
+    "CPMFirstPersonHandMixin",
+    "CPMMapHandMixin",
+    "CPMItemInHandLayerMixin",
+    "DMZFirstPersonManagerMixin",
+    "CPMClientAccessor",
+    "CPMRenderManagerAccessor",
+    "CuriosLayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

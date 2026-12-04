@@ -1,0 +1,170 @@
+buildscript {
+    repositories {
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
+plugins {
+    id 'eclipse'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+apply plugin: 'org.spongepowered.mixin'
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
+            args '--mod', mod_id, '--all', '--launchDir', 'run'
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        clientDev2 {
+            parent runs.client
+            args '--username', 'Dev2'
+        }
+
+        server {
+            workingDirectory project.file('run/server')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
+            args '--mod', mod_id, '--all', '--launchDir', 'run/server'
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+}
+
+repositories {
+    flatDir {
+        dirs 'run/mods-source'
+    }
+
+    // 1. tom5454's official GitHub Maven for Customizable Player Models
+    maven {
+        name = 'tom5454 maven'
+        url = 'https://raw.githubusercontent.com/tom5454/maven/main'
+    }
+
+    // 2. Modrinth Maven (hosts verified Forge 1.20.1 builds of both CPM and DragonMine Z)
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        forRepositories(fg.repository)
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+
+    // 3. JitPack (builds DragonMine Z directly from github.com/DragonMineZ/dragonminez)
+    maven {
+        name = 'JitPack'
+        url = 'https://jitpack.io'
+        content {
+            includeGroup 'com.github.DragonMineZ'
+        }
+    }
+
+    // 4. GeckoLib Maven (required by DragonMine Z)
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+            includeGroup 'software.bernie.geckolib'
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // Load local mods after remapping them for the development mappings.
+    runtimeOnly fg.deobf('local:moonlight-1.20:2.16.39-forge')
+    runtimeOnly fg.deobf('local:map_atlases-1.20:6.0.20')
+
+    // GeckoLib for Forge 1.20.1
+    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
+
+    // Customizable Player Models (CPM) Forge 1.20.1 (0.6.26a-forge via Modrinth Maven)
+    compileOnly fg.deobf("maven.modrinth:h1E7sQNL:${cpm_modrinth_version}")
+    runtimeOnly fg.deobf("maven.modrinth:h1E7sQNL:${cpm_modrinth_version}")
+
+    // DragonMine Z (DMZ) Forge 1.20.1
+    // Option 1 (Recommended - prebuilt release via Modrinth Maven, v2.1 = i5IdEZX0):
+    compileOnly fg.deobf("maven.modrinth:KzaFOUnM:${dmz_modrinth_version}")
+    runtimeOnly fg.deobf("maven.modrinth:KzaFOUnM:${dmz_modrinth_version}")
+
+    // Required DragonMine Z runtime dependencies for Forge 1.20.1
+    compileOnly fg.deobf("maven.modrinth:vvuO3ImH:${curios_modrinth_version}")
+    runtimeOnly fg.deobf("maven.modrinth:vvuO3ImH:${curios_modrinth_version}")
+    runtimeOnly fg.deobf("maven.modrinth:kkmrDlKT:${terrablender_modrinth_version}")
+
+    // Option 2 (Direct from GitHub via JitPack - uncomment if you want a specific commit/branch):
+    // compileOnly fg.deobf("com.github.DragonMineZ:dragonminez:${dmz_github_commit}")
+    // runtimeOnly fg.deobf("com.github.DragonMineZ:dragonminez:${dmz_github_commit}")
+
+    // Mixin annotation processor
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'MixinConfigs'            : "${mod_id}.mixins.json"
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
