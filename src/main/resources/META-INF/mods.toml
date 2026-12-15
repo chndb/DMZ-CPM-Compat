@@ -18,7 +18,7 @@ license="MIT"
 # A list of mods - how many allowed here is determined by the individual mod loader
 [[mods]]
 modId="dmzcpm"
-version="0.1.0"
+version="0.2.0"
 displayName="DMZ CPM Compat"
 logoFile="dmzcpmcompat.png"
 authors="Junie AI, Bees2"

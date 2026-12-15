@@ -1,6 +1,7 @@
 package com.dmzcpmcompat.dmzcpm.mixin;
 
 import com.dmzcpmcompat.dmzcpm.Client;
+import com.dmzcpmcompat.dmzcpm.OffsetSync;
 import com.dragonminez.client.render.DMZPlayerRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -22,6 +23,7 @@ public abstract class DMZPlayerRendererRenderMixin {
             int packedLight,
             CallbackInfo ci
     ) {
+        OffsetSync.beginRenderingPlayer(player.getUUID(), player.isLocalPlayer());
         Client.beginDMZPlayerRender();
         Client.clearCPMHeadTransform();
     }
@@ -39,5 +41,6 @@ public abstract class DMZPlayerRendererRenderMixin {
         Client.setSuppressDMZBaseGeometry(false, player);
         Client.clearCPMHeadTransform();
         Client.endDMZPlayerRender();
+        OffsetSync.endRenderingPlayer();
     }
 }

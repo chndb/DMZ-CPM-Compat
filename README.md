@@ -1,4 +1,4 @@
-Allows you to use Customizable Player Model models with Dragon Mine Z. Curios, armor, and select racial traits (hair, ears, tails) should all render.
+Allows you to use Customizable Player Model models with Dragon Mine Z. Curios, armor, and select racial traits (hair, ears, tails) should all render. Following the update, you can now edit the positioning of body parts in the config. If the mod is installed on the server, players will see you with your offsets and you'll see them with their offsets.
 
 As a bonus, allows you to set items included from animated first person in the config (for example modded maps)
 
@@ -11,9 +11,9 @@ Charging Namekian \([Rana from Actions&Stuff by maoyudu](https://discord.com/cha
 <img width="630" height="630" alt="2026-12-04_07 33 09" src="https://github.com/user-attachments/assets/64959b0b-d1eb-4d11-90c8-e41c2cc8ef13" /> <br />
 Bio android \(Vi Arcane by rotfrontradio\)
 
+Better config names/descriptions and an in game editor possibly coming sometime.
+
 This was made for my own use. I don't plan to maintain it, I just figured I'd make it available. Feel free to try to update it yourself or, you could probably very easily do it better.
 
-The placement of rendered items isn't very smart. For many models back pieces like tails and wings may be offset. You can either edit your model by adding invisible geometry until it moves to the right spot or edit the offset in the code and recompile. Head pieces will still rotate on models that have static heads.
-
-This mod was made entirely by Junie AI. It sucked. I couldn't really get it to do it a smarter way. There's like 15 mixins so use at your own risk. The minimal respect I had for vibe"coding" evaporated as soon as I tried this. Never using AI to code ever again.
+This mod was made almost entirely by Junie AI. It sucked. I couldn't really get it to do it a smarter way. There's like 15 mixins so use at your own risk. The minimal respect I had for vibe"coding" evaporated as soon as I tried this. Never using AI to code ever again.
 <img width="1074" height="786" alt="5yOQ1jQ" src="https://github.com/user-attachments/assets/ead631de-f997-40b6-badf-6f16646279bd" /> <br />

@@ -1,6 +1,7 @@
 package com.dmzcpmcompat.dmzcpm.mixin;
 
 import com.dmzcpmcompat.dmzcpm.Client;
+import com.dmzcpmcompat.dmzcpm.Config;
 import com.dragonminez.common.init.armor.client.render.WeightCapeRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -25,7 +26,7 @@ public abstract class DMZWeightCapeLayerMixin {
                 && capeRenderer.getCurrentEntity() instanceof AbstractClientPlayer player
                 && Client.isCPMBodyReplacementActive(player)) {
             poseStack.pushPose();
-            poseStack.translate(0.0, 2.0 / 16.0, 0.0);
+            poseStack.translate(0.0, Config.getOffset(Config.DMZ_WEIGHT_CAPE_VERTICAL_OFFSET_PIXELS) / 16.0, 0.0);
         }
     }
 

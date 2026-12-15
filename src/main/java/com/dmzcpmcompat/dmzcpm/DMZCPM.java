@@ -10,5 +10,6 @@ public class DMZCPM {
 
     public DMZCPM() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, Config.SPEC);
+        OffsetSync.register();
     }
 }

@@ -55,48 +55,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class Client {
     private static final float HAIR_FRONT_BACK_HALF_TURN = (float) Math.PI;
     private static final float DMZ_HEAD_TECH_BODY_AXIS_HALF_TURN = (float) Math.PI;
-    private static final float DMZ_HEAD_TECH_DROP_PIXELS = 25.0F;
-    private static final float DMZ_WEIGHT_OUT_PIXELS = 7.0F;
-    private static final float DMZ_LEG_WEIGHT_INSET_PIXELS = 4.0F;
-    private static final float DMZ_LEG_WEIGHT_EXTRA_FORWARD_PIXELS = 2.0F;
-    private static final float DMZ_BODY_WEIGHT_FORWARD_PIXELS = 2.0F;
-    private static final float DMZ_ARM_WEIGHT_EXTRA_OUT_PIXELS = -2.0F;
-    private static final float DMZ_WEIGHT_BACK_PIXELS = 2.0F;
-    private static final float DMZ_ARM_WEIGHT_EXTRA_BACK_PIXELS = -2.0F;
-    private static final float DMZ_ARM_WEIGHT_VERTICAL_OFFSET_PIXELS = -22.0F;
-    private static final float DMZ_LEG_WEIGHT_VERTICAL_OFFSET_PIXELS = 5.0F;
-    private static final float DMZ_BODY_WEIGHT_VERTICAL_OFFSET_PIXELS = 24.0F;
-    private static final float HEAD_ACCESSORY_OFFSET_PIXELS = 25.0F;
-    private static final float LEGACY_HEAD_ACCESSORY_DROP_PIXELS = 26.0F;
-    private static final float OTHER_RACE_HEAD_ACCESSORY_OFFSET_PIXELS = 25.0F;
-    private static final float GLIND_TRUE_FORM_ARM_SPIKE_INSET_PIXELS = -2.0F;
-    private static final float GLIND_TRUE_FORM_ARM_SPIKE_BACK_PIXELS = 0.0F;
-    private static final float GLIND_TRUE_FORM_HORN_BACK_PIXELS = 30.0F;
-    private static final float GLIND_TRUE_FORM_HORN_FORWARD_PIXELS = 8.0F;
-    private static final float GLIND_TRUE_FORM_HORN_RAISE_PIXELS = 4.0F;
-    private static final float GLIND_TRUE_FORM_HORN_INSET_PIXELS = 14.0F;
-    private static final float GLIND_TRUE_FORM_HORN_NEGATIVE_X_EXTRA_INSET_PIXELS = 6.0F;
-    private static final float GLIND_TRUE_FORM_HORN_NEGATIVE_X_EXTRA_RAISE_PIXELS = 4.0F;
-    private static final float GLIND_TRUE_FORM_HORN_POSITIVE_X_EXTRA_BACK_PIXELS = 6.0F;
-    private static final float GLIND_TRUE_FORM_HORN_POSITIVE_X_EXTRA_RAISE_PIXELS = 4.0F;
-    private static final float MAJIN_SUPER_DEMON_CROWN_BACK_PIXELS = 16.0F;
-    private static final float MAJIN_SUPER_DEMON_CROWN_RAISE_PIXELS = 3.0F;
-    private static final float ARCOSIAN_FIFTH_FORM_CABEZA3_INSET_PIXELS = 16.0F;
-    private static final float ARCOSIAN_FIFTH_FORM_CABEZA3_RAISE_PIXELS = 5.0F;
-    private static final float ARCOSIAN_FIFTH_FORM_CABEZA4_INSET_PIXELS = 21.0F;
-    private static final float ARCOSIAN_FIFTH_FORM_CABEZA4_RAISE_PIXELS = 8.0F;
-    private static final float ARCOSIAN_FIFTH_FORM_ARM_SPIKE_RAISE_PIXELS = -21.0F;
-    private static final float BIO_ANDROID_XENO_MAX_CROWN_BRANCH_CROSS_CENTER_PIXELS = 9.0F;
-    private static final float BIO_ANDROID_XENO_MAX_CROWN_BRANCH_OUTSET_PIXELS = 1.0F;
-    private static final float BIO_ANDROID_XENO_MAX_CROWN_BRANCH_RAISE_PIXELS = 5.0F;
     private static final float FALLBACK_BODY_HEIGHT = 12.0F / 16.0F;
     private static final float FALLBACK_HEAD_HEIGHT = 8.0F / 16.0F;
     private static final float CHOU_SHIYOKEN_BONUS_ARM_HALF_TURN = (float) Math.PI;
     private static final float CHOU_SHIYOKEN_BONUS_ARM_BACKWARD_TILT = (float) Math.toRadians(-35.0F);
     private static final float CHOU_SHIYOKEN_BONUS_ARM_OUTWARD_ANGLE = (float) Math.toRadians(35.0F);
-    private static final float CHOU_SHIYOKEN_BONUS_ARM_DROP_PIXELS = 5.0F;
-    private static final float CHOU_SHIYOKEN_BONUS_ARM_INSET_PIXELS = 30.0F;
-    private static final float CHOU_SHIYOKEN_BONUS_ARM_FORWARD_PIXELS = 17.0F;
     private static final AtomicInteger CHOU_SHIYOKEN_CUBE_IDS = new AtomicInteger(Integer.MIN_VALUE + 10_000);
     private static final ThreadLocal<Boolean> CPM_RENDER_ACTIVE = ThreadLocal.withInitial(() -> false);
     private static final ThreadLocal<AbstractClientPlayer> DUPLICATE_LAYER_PLAYER = new ThreadLocal<>();
@@ -491,7 +454,9 @@ public class Client {
                 return false;
             }
 
-            Vector3f forwardOffset = anchors.waist.transformDirection(new Vector3f(0.0F, 0.0F, -1.0F / 16.0F));
+            Vector3f forwardOffset = anchors.waist.transformDirection(new Vector3f(
+                    0.0F, 0.0F, -Config.getOffset(Config.ARCOSIAN_METAL_CORE_CABLE_FORWARD_PIXELS) / 16.0F
+            ));
             Vector3f cableTranslation = currentPose.getTranslation(new Vector3f()).add(forwardOffset);
             poseStack.pushPose();
             poseStack.last().pose().set(currentPose).setTranslation(
@@ -575,27 +540,27 @@ public class Client {
             mappedTranslation = currentPose.getTranslation(new Vector3f()).add(anchorOffset);
         }
         if (anchorType.equals("head")) {
-            float headAccessoryDrop = mapDMZHeadTechToCPM ? DMZ_HEAD_TECH_DROP_PIXELS : mapOtherRaceHeadAccessory
-                    ? OTHER_RACE_HEAD_ACCESSORY_OFFSET_PIXELS
-                    : mapBioAndroidHeadAccessory ? 0.0F : LEGACY_HEAD_ACCESSORY_DROP_PIXELS;
+            float headAccessoryDrop = mapDMZHeadTechToCPM ? Config.getOffset(Config.DMZ_HEAD_TECH_DROP_PIXELS)
+                    : mapOtherRaceHeadAccessory ? Config.getOffset(Config.HEAD_ACCESSORY_OFFSET_PIXELS)
+                    : 0.0F;
             Vector3f headLocalDrop = new Vector3f(0.0F, headAccessoryDrop / 16.0F, 0.0F);
             cpmTransform.headPose().transformDirection(headLocalDrop);
             mappedTranslation.add(headLocalDrop);
             if (bioAndroidCrownTransform || mapBioAndroidEar) {
                 Vector3f headPieceDrop = new Vector3f(
-                        0.0F, HEAD_ACCESSORY_OFFSET_PIXELS / 16.0F, 0.0F
+                        0.0F, Config.getOffset(Config.HEAD_ACCESSORY_OFFSET_PIXELS) / 16.0F, 0.0F
                 );
                 cpmTransform.headPose().transformDirection(headPieceDrop);
                 mappedTranslation.add(headPieceDrop);
             }
             if (moveMajinSuperDemonCrown) {
                 Vector3f headLocalBack = new Vector3f(
-                        0.0F, 0.0F, MAJIN_SUPER_DEMON_CROWN_BACK_PIXELS / 16.0F
+                        0.0F, 0.0F, Config.getOffset(Config.MAJIN_SUPER_DEMON_CROWN_BACK_PIXELS) / 16.0F
                 );
                 cpmTransform.headPose().transformDirection(headLocalBack);
                 mappedTranslation.add(headLocalBack);
                 Vector3f headLocalRaise = new Vector3f(
-                        0.0F, -MAJIN_SUPER_DEMON_CROWN_RAISE_PIXELS / 16.0F, 0.0F
+                        0.0F, -Config.getOffset(Config.MAJIN_SUPER_DEMON_CROWN_RAISE_PIXELS) / 16.0F, 0.0F
                 );
                 cpmTransform.headPose().transformDirection(headLocalRaise);
                 mappedTranslation.add(headLocalRaise);
@@ -606,18 +571,19 @@ public class Client {
                 new Matrix4f(cpmAnchor).invert().transformDirection(headLocalPosition);
                 float inwardDirection = headLocalPosition.x >= 0.0F ? -1.0F : 1.0F;
                 float extraInset = headLocalPosition.x < 0.0F
-                        ? GLIND_TRUE_FORM_HORN_NEGATIVE_X_EXTRA_INSET_PIXELS
+                        ? Config.getOffset(Config.GLIND_TRUE_FORM_HORN_NEGATIVE_X_EXTRA_INSET_PIXELS)
                         : 0.0F;
                 float extraRaise = headLocalPosition.x < 0.0F
-                        ? GLIND_TRUE_FORM_HORN_NEGATIVE_X_EXTRA_RAISE_PIXELS
-                        : GLIND_TRUE_FORM_HORN_POSITIVE_X_EXTRA_RAISE_PIXELS;
+                        ? Config.getOffset(Config.GLIND_TRUE_FORM_HORN_NEGATIVE_X_EXTRA_RAISE_PIXELS)
+                        : Config.getOffset(Config.GLIND_TRUE_FORM_HORN_POSITIVE_X_EXTRA_RAISE_PIXELS);
                 float extraBack = headLocalPosition.x >= 0.0F
-                        ? GLIND_TRUE_FORM_HORN_POSITIVE_X_EXTRA_BACK_PIXELS
+                        ? Config.getOffset(Config.GLIND_TRUE_FORM_HORN_POSITIVE_X_EXTRA_BACK_PIXELS)
                         : 0.0F;
                 Vector3f headLocalOffset = new Vector3f(
-                        inwardDirection * (GLIND_TRUE_FORM_HORN_INSET_PIXELS + extraInset) / 16.0F,
-                        -(GLIND_TRUE_FORM_HORN_RAISE_PIXELS + extraRaise) / 16.0F,
-                        (GLIND_TRUE_FORM_HORN_BACK_PIXELS - GLIND_TRUE_FORM_HORN_FORWARD_PIXELS + extraBack) / 16.0F
+                        inwardDirection * (Config.getOffset(Config.GLIND_TRUE_FORM_HORN_INSET_PIXELS) + extraInset) / 16.0F,
+                        -(Config.getOffset(Config.GLIND_TRUE_FORM_HORN_RAISE_PIXELS) + extraRaise) / 16.0F,
+                        (Config.getOffset(Config.GLIND_TRUE_FORM_HORN_BACK_PIXELS)
+                                - Config.getOffset(Config.GLIND_TRUE_FORM_HORN_FORWARD_PIXELS) + extraBack) / 16.0F
                 );
                 cpmTransform.headPose().transformDirection(headLocalOffset);
                 mappedTranslation.add(headLocalOffset);
@@ -626,15 +592,20 @@ public class Client {
                 mappedTranslation = moveArcosianFifthFormCrownPiece(cpmAnchor, mappedTranslation, boneName);
             }
         } else if (anchorType.equals("waist") || anchorType.equals("wing")) {
-            float bodyDrop = cpmTransform.bodyHeight() - 2.0F / 16.0F;
+            float bodyDrop = cpmTransform.bodyHeight()
+                    - Config.getOffset(Config.BODY_ACCESSORY_HEIGHT_DROP_PIXELS) / 16.0F;
             Vector3f bodyLocalDrop = new Vector3f(0.0F, bodyDrop, 0.0F);
             cpmTransform.bodyPose().transformDirection(bodyLocalDrop);
             mappedTranslation.add(bodyLocalDrop);
             if (moveGiantInnocenceDemonTail) {
-                Vector3f bodyLocalForward = new Vector3f(0.0F, 0.0F, -4.0F / 16.0F);
+                Vector3f bodyLocalForward = new Vector3f(
+                        0.0F, 0.0F, -Config.getOffset(Config.MAJIN_GIANT_INNOCENCE_DEMON_TAIL_FORWARD_PIXELS) / 16.0F
+                );
                 cpmTransform.bodyPose().transformDirection(bodyLocalForward);
                 mappedTranslation.add(bodyLocalForward);
-                Vector3f bodyLocalRaise = new Vector3f(0.0F, -6.0F / 16.0F, 0.0F);
+                Vector3f bodyLocalRaise = new Vector3f(
+                        0.0F, -Config.getOffset(Config.MAJIN_GIANT_INNOCENCE_DEMON_TAIL_RAISE_PIXELS) / 16.0F, 0.0F
+                );
                 cpmTransform.bodyPose().transformDirection(bodyLocalRaise);
                 mappedTranslation.add(bodyLocalRaise);
             }
@@ -696,10 +667,11 @@ public class Client {
         String parentName = bone.getParent().getName();
         float inwardDirection = parentName.equalsIgnoreCase("right_arm") ? 1.0F : -1.0F;
         Vector3f inwardOffset = anchors.waist.transformDirection(new Vector3f(
-                inwardDirection * GLIND_TRUE_FORM_ARM_SPIKE_INSET_PIXELS / 16.0F, 0.0F, 0.0F
+                inwardDirection * Config.getOffset(Config.GLIND_TRUE_FORM_ARM_SPIKE_INSET_PIXELS) / 16.0F,
+                0.0F, 0.0F
         ));
         Vector3f backwardOffset = anchors.waist.transformDirection(new Vector3f(
-                0.0F, 0.0F, GLIND_TRUE_FORM_ARM_SPIKE_BACK_PIXELS / 16.0F
+                0.0F, 0.0F, Config.getOffset(Config.GLIND_TRUE_FORM_ARM_SPIKE_BACK_PIXELS) / 16.0F
         ));
         Vector3f shiftedTranslation = currentPose.getTranslation(new Vector3f())
                 .add(inwardOffset)
@@ -782,20 +754,20 @@ public class Client {
             case "left_arm", "left_leg" -> 1.0F;
             default -> 0.0F;
         };
-        float outwardOffsetPixels = DMZ_WEIGHT_OUT_PIXELS
-                - (legWeight ? DMZ_LEG_WEIGHT_INSET_PIXELS : 0.0F);
-        float backwardOffsetPixels = DMZ_WEIGHT_BACK_PIXELS
-                - (legWeight ? DMZ_LEG_WEIGHT_EXTRA_FORWARD_PIXELS : 0.0F);
+        float outwardOffsetPixels = Config.getOffset(Config.DMZ_WEIGHT_OUT_PIXELS)
+                - (legWeight ? Config.getOffset(Config.DMZ_LEG_WEIGHT_INSET_PIXELS) : 0.0F);
+        float backwardOffsetPixels = Config.getOffset(Config.DMZ_WEIGHT_BACK_PIXELS)
+                - (legWeight ? Config.getOffset(Config.DMZ_LEG_WEIGHT_EXTRA_FORWARD_PIXELS) : 0.0F);
         if (normalizedAnchorName.equals("body")) {
-            backwardOffsetPixels -= DMZ_BODY_WEIGHT_FORWARD_PIXELS;
+            backwardOffsetPixels -= Config.getOffset(Config.DMZ_BODY_WEIGHT_FORWARD_PIXELS);
         }
         if (normalizedAnchorName.equals("right_arm") || normalizedAnchorName.equals("left_arm")) {
-            outwardOffsetPixels += DMZ_ARM_WEIGHT_EXTRA_OUT_PIXELS;
-            backwardOffsetPixels += DMZ_ARM_WEIGHT_EXTRA_BACK_PIXELS;
+            outwardOffsetPixels += Config.getOffset(Config.DMZ_ARM_WEIGHT_EXTRA_OUT_PIXELS);
+            backwardOffsetPixels += Config.getOffset(Config.DMZ_ARM_WEIGHT_EXTRA_BACK_PIXELS);
         }
         float verticalOffsetPixels = switch (normalizedAnchorName) {
-            case "right_arm", "left_arm" -> DMZ_ARM_WEIGHT_VERTICAL_OFFSET_PIXELS;
-            case "right_leg", "left_leg" -> DMZ_LEG_WEIGHT_VERTICAL_OFFSET_PIXELS;
+            case "right_arm", "left_arm" -> Config.getOffset(Config.DMZ_ARM_WEIGHT_VERTICAL_OFFSET_PIXELS);
+            case "right_leg", "left_leg" -> Config.getOffset(Config.DMZ_LEG_WEIGHT_VERTICAL_OFFSET_PIXELS);
             default -> 0.0F;
         };
         Vector3f weightOffset = cpmAnchor.transformDirection(new Vector3f(
@@ -862,7 +834,7 @@ public class Client {
                     .mul(mappedNormal);
             Vector3f bodyWeightOffset = cpmAnchor.transformDirection(new Vector3f(
                     0.0F,
-                    DMZ_BODY_WEIGHT_VERTICAL_OFFSET_PIXELS / 16.0F,
+                    Config.getOffset(Config.DMZ_BODY_WEIGHT_VERTICAL_OFFSET_PIXELS) / 16.0F,
                     0.0F
             ));
             Vector3f bodyWeightTranslation = mappedPose.getTranslation(new Vector3f()).add(bodyWeightOffset);
@@ -913,8 +885,8 @@ public class Client {
                 .mul(dmzArm);
         float inwardDirection = rightArm ? -1.0F : 1.0F;
         Vector3f armOffset = cpmArm.transformDirection(new Vector3f(
-                inwardDirection * 6.0F / 16.0F,
-                -ARCOSIAN_FIFTH_FORM_ARM_SPIKE_RAISE_PIXELS / 16.0F,
+                inwardDirection * Config.getOffset(Config.ARCOSIAN_FIFTH_FORM_ARM_SPIKE_INSET_PIXELS) / 16.0F,
+                -Config.getOffset(Config.ARCOSIAN_FIFTH_FORM_ARM_SPIKE_RAISE_PIXELS) / 16.0F,
                 0.0F
         ));
         Vector3f bladeTranslation = mappedPose.getTranslation(new Vector3f()).add(armOffset);
@@ -1049,17 +1021,21 @@ public class Client {
         if (Math.abs(side) < 1.0E-6F) {
             side = "bone6".equalsIgnoreCase(bone.getName()) ? -1.0F : 1.0F;
         }
-        float targetX = -Math.copySign(BIO_ANDROID_XENO_MAX_CROWN_BRANCH_CROSS_CENTER_PIXELS / 16.0F, side);
+        float targetX = -Math.copySign(
+                Config.getOffset(Config.BIO_ANDROID_XENO_MAX_CROWN_BRANCH_CROSS_CENTER_PIXELS) / 16.0F, side
+        );
         if ("bone6".equalsIgnoreCase(bone.getName())) {
-            targetX += BIO_ANDROID_XENO_MAX_CROWN_BRANCH_OUTSET_PIXELS / 16.0F;
+            targetX += Config.getOffset(Config.BIO_ANDROID_XENO_MAX_CROWN_BRANCH_OUTSET_PIXELS) / 16.0F;
         }
         localOffset.x = targetX;
-        localOffset.y -= BIO_ANDROID_XENO_MAX_CROWN_BRANCH_RAISE_PIXELS / 16.0F;
+        localOffset.y -= Config.getOffset(Config.BIO_ANDROID_XENO_MAX_CROWN_BRANCH_RAISE_PIXELS) / 16.0F;
         if ("bone6".equalsIgnoreCase(bone.getName()) || "bone7".equalsIgnoreCase(bone.getName())) {
-            localOffset.y += 1.0F / 16.0F;
+            localOffset.y += Config.getOffset(Config.BIO_ANDROID_XENO_MAX_CROWN_BRANCH_ADDITIONAL_DROP_PIXELS)
+                    / 16.0F;
         }
         if ("bone7".equalsIgnoreCase(bone.getName())) {
-            localOffset.y += 1.0F / 16.0F;
+            localOffset.y += Config.getOffset(Config.BIO_ANDROID_XENO_MAX_CROWN_BRANCH_BONE7_EXTRA_DROP_PIXELS)
+                    / 16.0F;
         }
         cpmHead.transformDirection(localOffset);
         return cpmHead.getTranslation(new Vector3f()).add(localOffset);
@@ -1120,11 +1096,11 @@ public class Client {
         }
 
         float insetPixels = boneName.equals("cabeza3")
-                ? ARCOSIAN_FIFTH_FORM_CABEZA3_INSET_PIXELS
-                : ARCOSIAN_FIFTH_FORM_CABEZA4_INSET_PIXELS;
+                ? Config.getOffset(Config.ARCOSIAN_FIFTH_FORM_CABEZA3_INSET_PIXELS)
+                : Config.getOffset(Config.ARCOSIAN_FIFTH_FORM_CABEZA4_INSET_PIXELS);
         float raisePixels = boneName.equals("cabeza3")
-                ? ARCOSIAN_FIFTH_FORM_CABEZA3_RAISE_PIXELS
-                : ARCOSIAN_FIFTH_FORM_CABEZA4_RAISE_PIXELS;
+                ? Config.getOffset(Config.ARCOSIAN_FIFTH_FORM_CABEZA3_RAISE_PIXELS)
+                : Config.getOffset(Config.ARCOSIAN_FIFTH_FORM_CABEZA4_RAISE_PIXELS);
         Vector3f localOffset = new Vector3f(translation)
                 .sub(cpmHead.getTranslation(new Vector3f()));
         inverseCpmHead.invert().transformDirection(localOffset);
@@ -1421,11 +1397,12 @@ public class Client {
         try {
             poseStack.mulPoseMatrix(bodyTransform);
             float inwardOffset = part == ChouShiyokenArmPart.RIGHT
-                    ? CHOU_SHIYOKEN_BONUS_ARM_INSET_PIXELS
-                    : -CHOU_SHIYOKEN_BONUS_ARM_INSET_PIXELS;
+                    ? Config.getOffset(Config.CHOU_SHIYOKEN_BONUS_ARM_INSET_PIXELS)
+                    : -Config.getOffset(Config.CHOU_SHIYOKEN_BONUS_ARM_INSET_PIXELS);
             poseStack.translate(inwardOffset / 16.0F, 0.0F, 0.0F);
-            poseStack.translate(0.0F, CHOU_SHIYOKEN_BONUS_ARM_DROP_PIXELS / 16.0F, 0.0F);
-            poseStack.translate(0.0F, 0.0F, -CHOU_SHIYOKEN_BONUS_ARM_FORWARD_PIXELS / 16.0F);
+            poseStack.translate(0.0F, Config.getOffset(Config.CHOU_SHIYOKEN_BONUS_ARM_DROP_PIXELS) / 16.0F, 0.0F);
+            poseStack.translate(0.0F, 0.0F,
+                    -Config.getOffset(Config.CHOU_SHIYOKEN_BONUS_ARM_FORWARD_PIXELS) / 16.0F);
             poseStack.translate(pivotX, pivotY, pivotZ);
             poseStack.mulPose(new Quaternionf().rotateX(CHOU_SHIYOKEN_BONUS_ARM_BACKWARD_TILT));
             poseStack.mulPose(new Quaternionf().rotateZ(CHOU_SHIYOKEN_BONUS_ARM_HALF_TURN));
