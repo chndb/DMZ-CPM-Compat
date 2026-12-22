@@ -1,16 +1,14 @@
-Allows you to use Customizable Player Model models with Dragon Mine Z. Curios, armor, and select racial traits (hair, ears, tails) should all render. Following the update, you can now edit the positioning of body parts in the config. If the mod is installed on the server, players will see you with your offsets and you'll see them with their offsets.
+Allows you to use Customizable Player Model models with Dragon Mine Z. Curios, armor, and select racial traits (hair, ears, tails) should all render. You can now edit the positioning of body parts in a menu or the config. Additionally, hide select CPM model geometry depending on what you have equipped. If the mod is installed on the server, players will see you as you have yourself configured, and vice versa.
 
-As a bonus, allows you to set items included from animated first person in the config (for example modded maps)
+As a bonus, allows you to set items excluded from animated first person in the config (for example modded maps)
 
-<img width="714" height="714" alt="2026-12-04_06 46 45" src="https://github.com/user-attachments/assets/4e0e780a-d31c-4f25-a873-7124cefaf570" /> <br />
-Chou Shiyoken \([Shark Girl by Wandy PW](https://discord.com/channels/811508670205788211/811532237521551360/1577810439901937884)\)
+Pictures
 
-<img width="1057" height="1057" alt="2026-12-04_06 52 24" src="https://github.com/user-attachments/assets/ec10708c-8f21-4523-a042-67e758e5631f" /> <br />
-Charging Namekian \([Rana from Actions&Stuff by maoyudu](https://discord.com/channels/811508670205788211/811532237521551360/1576974650074996846)\)
-
-Better config names/descriptions and an in game editor possibly coming sometime.
+<div class="spoiler"><p><img src="https://github.com/user-attachments/assets/4e0e780a-d31c-4f25-a873-7124cefaf570" alt="2026-12-04_06 46 45"><br>Chou Shiyoken (<a target="_blank" rel="noopener noreferrer" href="https://discord.com/channels/811508670205788211/811532237521551360/1577810439901937884">Shark Girl by Wandy PW</a>)</p><p><img src="https://github.com/user-attachments/assets/ec10708c-8f21-4523-a042-67e758e5631f" alt="2026-12-04_06 52 24"><br>Charging Namekian (<a target="_blank" rel="noopener noreferrer" href="https://discord.com/channels/811508670205788211/811532237521551360/1576974650074996846">Rana from Actions&amp;Stuff by maoyudu</a>)</p><p><img width="1919" height="1055" alt="V2 offsets" src="https://github.com/user-attachments/assets/ce893963-f88f-437b-8e24-ff63eea7b07f" /><br>Offset Menu (<a target="_blank" rel="noopener noreferrer" href="https://discord.com/channels/811508670205788211/811532237521551360/1576761823879758065">V2 by DemoGaming</a>)</p><p><img width="1920" height="1057" alt="Astral Castaway" src="https://github.com/user-attachments/assets/654e1d64-3d00-4a70-b4c4-51b2f300484d" /><img width="1920" height="1057" alt="Astral Castaway Armor" src="https://github.com/user-attachments/assets/fe1f64a9-2b0c-4227-a24e-e8d31077b757" /><img width="1920" height="1057" alt="Astral Castaway Helmet" src="https://github.com/user-attachments/assets/e7f2e1a0-3e8b-4aec-92b8-53a79a3fa8ca" /><br>Armor Compatibility Menu (<a target="_blank" rel="noopener noreferrer" href="https://discord.com/channels/811508670205788211/811532237521551360/1573734859619438664">Astral Castaway by Throg</a>)</p></div>
 
 This was made for my own use. I don't plan to maintain it, I just figured I'd make it available. Feel free to try to update it yourself or, you could probably very easily do it better.
 
-This mod was made almost entirely by Junie AI. It sucked. I couldn't really get it to do it a smarter way. There's like 15 mixins so use at your own risk. The minimal respect I had for vibe"coding" evaporated as soon as I tried this. Never using AI to code ever again.
-<img width="1074" height="786" alt="5yOQ1jQ" src="https://github.com/user-attachments/assets/ead631de-f997-40b6-badf-6f16646279bd" /> <br />
+
+Credits and AI Usage
+
+<div class="spoiler"><p>This mod was made almost entirely by Junie AI. It sucked. I couldn't really get it to do it a smarter way. There's like 15 mixins so use at your own risk. The minimal respect I had for vibe"coding" evaporated as soon as I tried this. Never using AI to code ever again. If one of these models is yours and you don't approve of its use on this page, please just DM or comment and I'll take it down. <img src="https://github.com/user-attachments/assets/ead631de-f997-40b6-badf-6f16646279bd" alt="5yOQ1jQ"></p></div>
